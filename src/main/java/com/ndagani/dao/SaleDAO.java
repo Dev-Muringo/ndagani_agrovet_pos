@@ -7,6 +7,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -108,6 +109,36 @@ public List<Sale> getSalesByUserId(int userId) {
     }
 
     return sales;
+}
+// INSERT SALE WITH SHARED CONNECTION
+public int insertSale(Connection conn, Sale sale) throws SQLException {
+
+    String sql = 
+       " INSERT INTO sales" +
+      " (user_id, sale_time, payment_method, mpesa_code, total)"
+        + "VALUES (?, ?, ?, ?, ?) ";
+
+    try (PreparedStatement stmt = conn.prepareStatement(
+            sql, Statement.RETURN_GENERATED_KEYS)) {
+
+        stmt.setInt(1, sale.getUserId());
+        stmt.setTimestamp(2,
+            java.sql.Timestamp.valueOf(sale.getSaleTime()));
+        stmt.setString(3, sale.getPaymentMethod());
+        stmt.setString(4, sale.getMpesaCode());
+        stmt.setBigDecimal(5, sale.getTotal());
+
+        stmt.executeUpdate();
+
+        try (ResultSet rs = stmt.getGeneratedKeys()) {
+
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        }
+    }
+
+    throw new SQLException("Creating sale failed. No sale ID returned.");
 }
 }
 
