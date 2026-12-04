@@ -107,4 +107,21 @@ public List<SaleItem> getAllSaleItems() {
 
     return items;
 }
+// INSERT SALE ITEM WITH SHARED CONNECTION
+public void insertSaleItem(Connection conn, SaleItem item) throws SQLException {
+
+    String sql = "INSERT INTO sale_items " +
+            "(sale_id, product_id, quantity, line_total) " +
+            "VALUES (?, ?, ?, ?)";
+
+    try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+        stmt.setInt(1, item.getSaleId());
+        stmt.setInt(2, item.getProductId());
+        stmt.setInt(3, item.getQuantity());
+        stmt.setBigDecimal(4, item.getLineTotal());
+
+        stmt.executeUpdate();
+    }
+}
 }
