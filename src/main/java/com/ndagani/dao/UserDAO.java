@@ -118,6 +118,25 @@ public boolean updateUserRole(int userId, String role) {
         return false;
     }
 }
+// ADD USER
+public boolean addUser(User user) {
 
+    String sql = "INSERT INTO users (username, password_hash, role) "
+               + "VALUES (?, ?, ?)";
+
+    try (Connection conn = DBConnection.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+        stmt.setString(1, user.getUsername());
+        stmt.setString(2, user.getPasswordHash());
+        stmt.setString(3, user.getRole());
+
+        return stmt.executeUpdate() > 0;
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        return false;
+    }
+}
 }
 
