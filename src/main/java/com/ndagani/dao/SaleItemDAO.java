@@ -45,4 +45,37 @@ public List<SaleItem> getItemsBySaleId(int saleId) {
 
     return items;
 }
+// GET ITEMS BY PRODUCT ID
+public List<SaleItem> getItemsByProductId(int productId) {
+
+    List<SaleItem> items = new ArrayList<>();
+
+    String sql = "SELECT * FROM sale_items WHERE product_id = ?";
+
+    try (Connection conn = DBConnection.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+        stmt.setInt(1, productId);
+
+        try (ResultSet rs = stmt.executeQuery()) {
+
+            while (rs.next()) {
+
+                SaleItem item = new SaleItem(
+                    rs.getInt("sale_id"),
+                    rs.getInt("product_id"),
+                    rs.getInt("quantity"),
+                    rs.getBigDecimal("line_total")
+                );
+
+                items.add(item);
+            }
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return items;
+}
 }
