@@ -177,4 +177,28 @@ public List<Product> searchProducts(String keyword) {
 
     return products;
 }
+// REDUCE PRODUCT STOCK WITH SHARED CONNECTION
+public void reduceStock(Connection conn, int productId, int quantity)
+        throws SQLException {
+
+    String sql = "UPDATE products " +
+            "SET stock = stock - ? " +
+            "WHERE product_id = ? AND stock >= ?";
+
+    try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+        stmt.setInt(1, quantity);
+        stmt.setInt(2, productId);
+        stmt.setInt(3, quantity);
+
+        int rowsUpdated = stmt.executeUpdate();
+
+        if (rowsUpdated == 0) {
+            throw new SQLException(
+                "Insufficient stock or product does not exist. Product ID: "
+                + productId
+            );
+        }
+    }
+}
 }
