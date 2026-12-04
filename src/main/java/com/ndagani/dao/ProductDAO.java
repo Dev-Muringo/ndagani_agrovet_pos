@@ -141,4 +141,40 @@ public boolean deleteProduct(int productId) {
         return false;
     }
 }
+
+// SEARCH PRODUCTS BY NAME
+public List<Product> searchProducts(String keyword) {
+
+    List<Product> products = new ArrayList<>();
+
+    String sql = "SELECT * FROM products WHERE name LIKE ?";
+
+    try (Connection conn = DBConnection.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+        stmt.setString(1, "%" + keyword + "%");
+
+        try (ResultSet rs = stmt.executeQuery()) {
+
+            while (rs.next()) {
+
+                Product product = new Product(
+                    rs.getInt("product_id"),
+                    rs.getString("name"),
+                    rs.getString("category"),
+                    rs.getBigDecimal("unit_price"),
+                    rs.getInt("stock"),
+                    rs.getInt("reorder_level")
+                );
+
+                products.add(product);
+            }
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return products;
+}
 }
