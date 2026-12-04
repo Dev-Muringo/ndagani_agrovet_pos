@@ -68,4 +68,35 @@ public boolean addProduct(Product product){
     }
 }
 
+// GET PRODUCT BY ID
+public Product getProductById(int productId) {
+
+    String sql = "SELECT * FROM products WHERE product_id = ?";
+
+    try (Connection conn = DBConnection.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+        stmt.setInt(1, productId);
+
+        try (ResultSet rs = stmt.executeQuery()) {
+
+            if (rs.next()) {
+
+                return new Product(
+                    rs.getInt("product_id"),
+                    rs.getString("name"),
+                    rs.getString("category"),
+                    rs.getBigDecimal("unit_price"),
+                    rs.getInt("stock"),
+                    rs.getInt("reorder_level")
+                );
+            }
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return null;
+}
 }
