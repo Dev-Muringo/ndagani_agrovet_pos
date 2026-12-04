@@ -71,5 +71,36 @@ public User getUserByUsername(String username) {
 
     return null;
 }
+// GET USER BY ID
+public User getUserById(int userId) {
+
+    String sql = "SELECT * FROM users WHERE user_id = ?";
+
+    try (Connection conn = DBConnection.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+        stmt.setInt(1, userId);
+
+        try (ResultSet rs = stmt.executeQuery()) {
+
+            if (rs.next()) {
+
+                return new User(
+                    rs.getInt("user_id"),
+                    rs.getString("username"),
+                    rs.getString("password_hash"),
+                    rs.getString("role")
+                );
+            }
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return null;
+}
+
+
 }
 
