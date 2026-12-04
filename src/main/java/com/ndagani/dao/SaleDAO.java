@@ -43,5 +43,36 @@ public List<Sale> getAllSales() {
 
     return sales;
 }
+// GET SALE BY ID
+public Sale getSaleById(int saleId) {
+
+    String sql = "SELECT * FROM sales WHERE sale_id = ?";
+
+    try (Connection conn = DBConnection.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+        stmt.setInt(1, saleId);
+
+        try (ResultSet rs = stmt.executeQuery()) {
+
+            if (rs.next()) {
+
+                return new Sale(
+                    rs.getInt("sale_id"),
+                    rs.getInt("user_id"),
+                    rs.getTimestamp("sale_time").toLocalDateTime(),
+                    rs.getString("payment_method"),
+                    rs.getString("mpesa_code"),
+                    rs.getBigDecimal("total")
+                );
+            }
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return null;
+}
 }
 
