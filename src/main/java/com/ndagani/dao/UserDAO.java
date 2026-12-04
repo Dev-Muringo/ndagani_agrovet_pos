@@ -138,5 +138,22 @@ public boolean addUser(User user) {
         return false;
     }
 }
+// DELETE USER
+public boolean deleteUser(int userId) {
+
+    String sql = "DELETE FROM users WHERE user_id = ?";
+
+    try (Connection conn = DBConnection.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+        stmt.setInt(1, userId);
+
+        return stmt.executeUpdate() > 0;
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        return false;
+    }
+}
 }
 
