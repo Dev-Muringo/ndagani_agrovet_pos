@@ -121,5 +121,24 @@ public boolean updateProduct(Product product) {
         e.printStackTrace();
         return false;
     }
+
+}
+
+// DELETE PRODUCT
+public boolean deleteProduct(int productId) {
+
+    String sql = "DELETE FROM products WHERE product_id = ?";
+
+    try (Connection conn = DBConnection.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+        stmt.setInt(1, productId);
+
+        return stmt.executeUpdate() > 0;
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        return false;
+    }
 }
 }
