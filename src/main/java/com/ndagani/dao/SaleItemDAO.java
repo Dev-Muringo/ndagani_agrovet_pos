@@ -78,4 +78,33 @@ public List<SaleItem> getItemsByProductId(int productId) {
 
     return items;
 }
+// GET ALL SALE ITEMS
+public List<SaleItem> getAllSaleItems() {
+
+    List<SaleItem> items = new ArrayList<>();
+
+    String sql = "SELECT * FROM sale_items";
+
+    try (Connection conn = DBConnection.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql);
+         ResultSet rs = stmt.executeQuery()) {
+
+        while (rs.next()) {
+
+            SaleItem item = new SaleItem(
+                rs.getInt("sale_id"),
+                rs.getInt("product_id"),
+                rs.getInt("quantity"),
+                rs.getBigDecimal("line_total")
+            );
+
+            items.add(item);
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return items;
+}
 }
