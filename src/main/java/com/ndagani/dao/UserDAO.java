@@ -100,7 +100,24 @@ public User getUserById(int userId) {
 
     return null;
 }
+// UPDATE USER ROLE
+public boolean updateUserRole(int userId, String role) {
 
+    String sql = "UPDATE users SET role = ? WHERE user_id = ?";
+
+    try (Connection conn = DBConnection.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+        stmt.setString(1, role);
+        stmt.setInt(2, userId);
+
+        return stmt.executeUpdate() > 0;
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        return false;
+    }
+}
 
 }
 
