@@ -42,4 +42,30 @@ public class ProductDAO {
         return products;
     }
 
+
+
+
+//Add product
+public boolean addProduct(Product product){
+
+    String sql="INSERT INTO products(name,category,unit_price,stock,reorder_level)"
+    + "VALUES (?,?,?,?,?)";
+
+     try (Connection conn = DBConnection.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+        stmt.setString(1, product.getName());
+        stmt.setString(2, product.getCategory());
+        stmt.setBigDecimal(3, product.getUnitPrice());
+        stmt.setInt(4, product.getStock());
+        stmt.setInt(5, product.getReorderLevel());
+
+        return stmt.executeUpdate() > 0;
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        return false;
+    }
+}
+
 }
