@@ -159,7 +159,7 @@
                    prefWidth="30"
                    prefHeight="30"/>
 
-       <ComboBox fx:id="paymentMethodCombo" promptText="Payment Method">
+     <ComboBox fx:id="paymentMethodCombo" promptText="Payment Method">
     <items>
         <FXCollections fx:factory="observableArrayList">
             <String fx:value="Cash"/>
@@ -167,8 +167,12 @@
         </FXCollections>
     </items>
 </ComboBox>
+
+<TextField fx:id="cashReceivedField"
+           promptText="Enter cash received"/>
+
 <TextField fx:id="mpesaCodeField"
-           promptText="Enter M-Pesa code"/>
+           promptText="Enter M-Pesa code"/>  
     </HBox>
 </bottom>
 </BorderPane>

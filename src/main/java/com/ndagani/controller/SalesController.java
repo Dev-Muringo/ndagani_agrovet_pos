@@ -29,6 +29,11 @@ import javafx.concurrent.Task;
 import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.Alert;
 
+import com.ndagani.payment.Payment;
+import com.ndagani.payment.CashPayment;
+import com.ndagani.payment.MpesaPayment;
+import com.ndagani.payment.Receipt;
+
 
 public class SalesController{
 
@@ -106,6 +111,9 @@ private ProgressIndicator checkoutProgress;
 
 @FXML
 private TextField mpesaCodeField;
+
+@FXML private TextField cashReceivedField;
+
 @FXML
 private javafx.scene.control.ComboBox<String> paymentMethodCombo;
 
@@ -372,13 +380,16 @@ private void handleRemoveItem() {
 @FXML
 private void handleCheckout() {
 
-    // Check that a user is logged in
     if (loggedInUser == null) {
         showCheckoutError("No logged-in cashier found.");
         return;
     }
 
-    // Check payment method
+    if (viewModel.getCartItems().isEmpty()) {
+        showCheckoutError("Your cart is empty.");
+        return;
+    }
+
     String paymentMethod = paymentMethodCombo.getValue();
 
     if (paymentMethod == null) {
@@ -386,30 +397,48 @@ private void handleCheckout() {
         return;
     }
 
-    // Validate M-Pesa code
+    // Create a reference to the abstract Payment class
+    Payment payment;
+
     String mpesaCode = null;
 
-    if (paymentMethod.equals("M-Pesa")) {
-        mpesaCode = mpesaCodeField.getText().trim();
+    try {
 
-        if (mpesaCode.isEmpty()) {
-            showCheckoutError("Please enter the M-Pesa transaction code.");
-            return;
+        if (paymentMethod.equals("Cash")) {
+
+            double cashReceived = Double.parseDouble(
+                cashReceivedField.getText().trim()
+            );
+
+            payment = new CashPayment(cashReceived);
+
+        } else {
+
+            mpesaCode = mpesaCodeField.getText().trim();
+
+            payment = new MpesaPayment(mpesaCode);
         }
-    }
 
-    // Check cart
-    if (viewModel.getCartItems().isEmpty()) {
-        showCheckoutError("Your cart is empty.");
+    } catch (NumberFormatException e) {
+
+        showCheckoutError("Please enter a valid cash amount.");
+        return;
+
+    } catch (IllegalArgumentException e) {
+
+        showCheckoutError(e.getMessage());
         return;
     }
 
     // Create the sale
+String databasePaymentMethod =
+    paymentMethod.equals("Cash") ? "CASH" : "MPESA";
+
     Sale sale = new Sale(
         0,
         loggedInUser.getUserId(),
         LocalDateTime.now(),
-        paymentMethod,
+        databasePaymentMethod,
         mpesaCode,
         viewModel.getTotal()
     );
@@ -427,39 +456,66 @@ private void handleCheckout() {
         ));
     }
 
-    // Show progress
     checkoutProgress.setVisible(true);
     checkoutProgress.setManaged(true);
 
-    // Process checkout in the background
-    Task<List<Product>> checkoutTask =new Task<List<Product>> () {
+    Task<Receipt> checkoutTask = new Task<Receipt>() {
 
         @Override
-        protected List<Product> call() throws Exception {
+        protected Receipt call() throws Exception {
 
+            // Process payment through the Payment reference
+            Receipt receipt = payment.process(
+                sale.getTotal().doubleValue()
+            );
+
+            // Save the sale and update stock
             saleService.processSale(sale, saleItems);
 
-            return productDAO.getAllProducts();
+            return receipt;
         }
     };
 
     checkoutTask.setOnSucceeded(event -> {
 
-        productTable.getItems().setAll(checkoutTask.getValue());
+        try {
 
-        viewModel.getCartItems().clear();
+            productTable.getItems().setAll(
+                productDAO.getAllProducts()
+            );
 
-        paymentMethodCombo.getSelectionModel().clearSelection();
-        mpesaCodeField.clear();
+            viewModel.getCartItems().clear();
 
-        checkoutProgress.setVisible(false);
-        checkoutProgress.setManaged(false);
+            paymentMethodCombo.getSelectionModel().clearSelection();
+            cashReceivedField.clear();
+            mpesaCodeField.clear();
 
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Checkout Successful");
-        alert.setHeaderText("Sale completed successfully");
-        alert.setContentText("Total paid: KES " + sale.getTotal());
-        alert.showAndWait();
+            Receipt receipt = checkoutTask.getValue();
+
+            checkoutProgress.setVisible(false);
+            checkoutProgress.setManaged(false);
+
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Checkout Successful");
+            alert.setHeaderText("Sale completed successfully");
+
+            alert.setContentText(
+                "Receipt: " + receipt.getReceiptNumber() +
+                "\nPayment Method: " + receipt.getPaymentMethod() +
+                "\nTotal: KES " + sale.getTotal() +
+                "\nAmount Received: KES " + receipt.getAmountPaid() +
+                "\nChange: KES " + receipt.getChange()
+            );
+
+            alert.showAndWait();
+
+        } catch (Exception e) {
+
+            checkoutProgress.setVisible(false);
+            checkoutProgress.setManaged(false);
+
+            showCheckoutError(e.getMessage());
+        }
     });
 
     checkoutTask.setOnFailed(event -> {
