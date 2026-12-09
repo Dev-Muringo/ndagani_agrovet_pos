@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<?import javafx.scene.control.ComboBox?>
+
+
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+             fx:controller="com.ndagani.controller.SalesController"
+            prefWidth="1100"
+            prefHeight="700">
+
+<top>
+    <VBox spacing="10" style="-fx-padding: 20;">
+
+        <Label text="Ndagani Agrovet POS"
+               style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+        <HBox spacing="10">
+
+            <Label text="Sales"
+                   style="-fx-font-size: 18px;"/>
+
+           <TextField fx:id="searchField"
+           promptText="Search products..."
+           prefWidth="300"
+           onAction="#handleSearch"/>
+
+<ProgressIndicator fx:id="searchProgress"
+                   visible="false"
+                   managed="false"
+                   prefWidth="30"
+                   prefHeight="30"/>
+        </HBox>
+
+    </VBox>
+</top>
+
+<center>
+    <VBox spacing="10" style="-fx-padding: 20;">
+
+        <Label text="Available Products"
+               style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+        <TableView fx:id="productTable"
+                   prefHeight="450">
+
+                    <columns>
+
+        <TableColumn fx:id="idColumn"
+                     text="Product ID"
+                     prefWidth="80"/>
+
+        <TableColumn fx:id="nameColumn"
+                     text="Product Name"
+                     prefWidth="150"/>
+
+        <TableColumn fx:id="categoryColumn"
+                     text="Category"
+                     prefWidth="120"/>
+
+        <TableColumn fx:id="priceColumn"
+                     text="Unit Price"
+                     prefWidth="100"/>
+
+        <TableColumn fx:id="stockColumn"
+                     text="Stock"
+                     prefWidth="80"/>
+
+        <TableColumn fx:id="reorderColumn"
+                     text="Reorder Level"
+                     prefWidth="110"/>
+
+    </columns>
+
+        </TableView>
+    <TextField fx:id="quantityField"
+           promptText="Enter quantity"
+           prefWidth="150"/>    
+
+<Button fx:id="addToCartButton"
+        text="Add to Cart"
+        prefWidth="150"
+        onAction="#handleAddToCart"/>
+
+    </VBox>
+</center>
+<right>
+    <VBox spacing="15" style="-fx-padding: 20;">
+
+        <Label text="Shopping Cart"
+               style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+        <TableView fx:id="cartTable"
+                   prefWidth="420"
+                   prefHeight="400">
+
+            <columns>
+
+                <TableColumn fx:id="cartNameColumn"
+                             text="Product"
+                             prefWidth="120"/>
+
+                <TableColumn fx:id="quantityColumn"
+                             text="Quantity"
+                             prefWidth="80"/>
+
+                <TableColumn fx:id="cart_PriceColumn"
+                             text="Price"
+                             prefWidth="90"/>
+
+                <TableColumn fx:id="sub_totalColumn"
+                             text="Subtotal"
+                             prefWidth="110"/>
+
+            </columns>
+
+        </TableView>
+
+        <Button fx:id="removeButton"
+                text="Remove Selected Item"
+                 onAction="#handleRemoveItem"/>
+
+    </VBox>
+</right>
+
+<bottom>
+    <HBox spacing="30"
+          alignment="CENTER_RIGHT"
+          style="-fx-padding: 20;">
+
+        <Label text="Total Amount:"
+               style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+        <Label fx:id="totalLabel"
+               text="KES 0.00"
+               style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+        <Button fx:id="checkoutButton"
+                text="Checkout"
+                prefWidth="150"
+                prefHeight="40"
+                style="-fx-background-color: #198754; -fx-text-fill: white; -fx-font-weight: bold;"
+                onAction="#handleCheckout"/>
+
+<ProgressIndicator fx:id="checkoutProgress"
+                   visible="false"
+                   managed="false"
+                   prefWidth="30"
+                   prefHeight="30"/>
+
+       <ComboBox fx:id="paymentMethodCombo" promptText="Payment Method">
+    <items>
+        <FXCollections fx:factory="observableArrayList">
+            <String fx:value="Cash"/>
+            <String fx:value="M-Pesa"/>
+        </FXCollections>
+    </items>
+</ComboBox>
+<TextField fx:id="mpesaCodeField"
+           promptText="Enter M-Pesa code"/>
+    </HBox>
+</bottom>
+</BorderPane>
