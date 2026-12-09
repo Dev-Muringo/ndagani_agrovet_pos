@@ -4,6 +4,7 @@ import com.ndagani.dao.ProductDAO;
 import com.ndagani.model.Product;
 import java.util.List;
 import java.util.ArrayList;
+import java.sql.SQLException;
 
 public class ProductService {
     private final ProductDAO productDAO = new ProductDAO();
@@ -65,7 +66,12 @@ public List<Product> searchProducts(String keyword) {
         throw new IllegalArgumentException("Search keyword is required.");
     }
 
-    return productDAO.searchProducts(keyword.trim());
+    try {
+        return productDAO.searchProducts(keyword.trim());
+
+    } catch (SQLException e) {
+        throw new RuntimeException("Unable to search products.", e);
+    }
 }
 public List<Product> getLowStockProducts() {
 
