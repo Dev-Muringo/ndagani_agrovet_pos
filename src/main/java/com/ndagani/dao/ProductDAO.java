@@ -27,7 +27,7 @@ public class ProductDAO {
             
             while(rs.next()){
                 Product product=new Product(
-                    rs.getInt("Product_id"),
+                    rs.getInt("product_id"),
                     rs.getString("name"),
                     rs.getString("category"),
                     rs.getBigDecimal("unit_price"),
@@ -143,7 +143,7 @@ public boolean deleteProduct(int productId) {
 }
 
 // SEARCH PRODUCTS BY NAME
-public List<Product> searchProducts(String keyword) {
+public List<Product> searchProducts(String keyword) throws SQLException {
 
     List<Product> products = new ArrayList<>();
 
@@ -170,9 +170,6 @@ public List<Product> searchProducts(String keyword) {
                 products.add(product);
             }
         }
-
-    } catch (SQLException e) {
-        e.printStackTrace();
     }
 
     return products;
