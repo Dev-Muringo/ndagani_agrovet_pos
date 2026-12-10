@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.ndagani.controller.SyncController"
+      spacing="20"
+      stylesheets="@/css/sync.css"
+      styleClass="sync-page">
+
+    <Label text="Head Office Synchronization"
+           styleClass="sync-title"/>
+
+    <VBox spacing="15" styleClass="sync-card">
+
+        <Label text="Connection Status"
+               styleClass="sync-label"/>
+
+        <Label fx:id="connectionLabel"
+               text="Connected"
+               styleClass="sync-success"/>
+
+        <HBox spacing="10">
+            <Label text="Branch Code:"
+                   styleClass="sync-label"/>
+
+            <Label fx:id="branchLabel"
+                   styleClass="sync-value"/>
+        </HBox>
+
+        <HBox spacing="10">
+            <Label text="Price Updates Received:"
+                   styleClass="sync-label"/>
+
+            <Label fx:id="updatesLabel"
+                   styleClass="sync-value"/>
+        </HBox>
+
+        <HBox spacing="10">
+            <Label text="Daily Sales Submitted:"
+                   styleClass="sync-label"/>
+
+            <Label fx:id="totalLabel"
+                   styleClass="sync-value"/>
+        </HBox>
+
+        <HBox spacing="10">
+            <Label text="Synchronization Status:"
+                   styleClass="sync-label"/>
+
+            <Label fx:id="statusLabel"
+                   text="Successful"
+                   styleClass="sync-success"/>
+        </HBox>
+
+    </VBox>
+
+</VBox>

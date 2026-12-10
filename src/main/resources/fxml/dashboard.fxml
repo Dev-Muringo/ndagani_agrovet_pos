@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      stylesheets="@../css/dashboard.css"
+      fx:controller="com.ndagani.controller.DashboardController"
+      spacing="25"
+      styleClass="dashboard-page">
+
+    <VBox spacing="8">
+        <Label text="Dashboard" styleClass="dashboard-title"/>
+        <Label fx:id="welcomeLabel"
+               text="Welcome to Ndagani Agrovet"
+               styleClass="dashboard-welcome"/>
+        <Label text="Here is your business overview for today."
+               styleClass="dashboard-subtitle"/>
+    </VBox>
+
+    <!-- SUMMARY CARDS -->
+    <HBox spacing="15">
+
+        <VBox spacing="12" styleClass="dashboard-card"
+              HBox.hgrow="ALWAYS">
+            <Label text="TODAY'S SALES" styleClass="card-heading"/>
+            <Label fx:id="salesLabel" text="KES 0.00"
+                   styleClass="card-value"/>
+        </VBox>
+
+        <VBox spacing="12" styleClass="dashboard-card"
+              HBox.hgrow="ALWAYS">
+            <Label text="TOTAL PRODUCTS" styleClass="card-heading"/>
+            <Label fx:id="productsLabel" text="0"
+                   styleClass="card-value"/>
+        </VBox>
+
+        <VBox spacing="12" styleClass="dashboard-card"
+              HBox.hgrow="ALWAYS">
+            <Label text="LOW STOCK ALERTS" styleClass="card-heading"/>
+            <Label fx:id="lowStockLabel" text="0"
+                   styleClass="card-value"/>
+        </VBox>
+
+        <VBox spacing="12" styleClass="dashboard-card"
+              HBox.hgrow="ALWAYS">
+            <Label text="TODAY'S TRANSACTIONS"
+                   styleClass="card-heading"/>
+            <Label fx:id="transactionsLabel" text="0"
+                   styleClass="card-value"/>
+        </VBox>
+
+    </HBox>
+
+    <VBox spacing="12" styleClass="dashboard-info">
+        <Label text="Business Overview" styleClass="section-title"/>
+        <Label text="Monitor daily sales, product availability and stock levels from this dashboard."
+               styleClass="dashboard-description"/>
+    </VBox>
+
+</VBox>

@@ -198,4 +198,22 @@ public void reduceStock(Connection conn, int productId, int quantity)
         }
     }
 }
+// UPDATE PRODUCT PRICE FROM HEAD OFFICE
+public boolean updateProductPrice(int productId, java.math.BigDecimal newPrice) {
+
+    String sql = "UPDATE products SET unit_price = ? WHERE product_id = ?";
+
+    try (Connection conn = DBConnection.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+        stmt.setBigDecimal(1, newPrice);
+        stmt.setInt(2, productId);
+
+        return stmt.executeUpdate() > 0;
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        return false;
+    }
+}
 }

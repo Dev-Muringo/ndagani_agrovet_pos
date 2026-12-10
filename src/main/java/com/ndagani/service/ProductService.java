@@ -52,6 +52,29 @@ public void updateProduct(Product product) {
     validateProduct(product);
     productDAO.updateProduct(product);
 }
+
+        // UPDATE PRODUCT PRICE FROM HEAD OFFICE
+public void updateProductPrice(int productId, java.math.BigDecimal newPrice) {
+
+    if (productId <= 0) {
+        throw new IllegalArgumentException("Invalid product ID.");
+    }
+
+    if (newPrice == null || newPrice.compareTo(java.math.BigDecimal.ZERO) <= 0) {
+        throw new IllegalArgumentException("Price must be greater than zero.");
+    }
+
+    Product product = productDAO.getProductById(productId);
+
+    if (product == null) {
+        throw new IllegalArgumentException("Product not found.");
+    }
+
+    product.setUnitPrice(newPrice);
+
+    updateProduct(product);
+} 
+    
 public void deleteProduct(int productId) {
 
     if (productId <= 0) {

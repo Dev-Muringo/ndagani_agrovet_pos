@@ -1,0 +1,186 @@
+.root{
+    -fx-font-family:"Arial";
+    -fx-background-color:#E8F0E5;
+}
+.login-title{
+    -fx-font-size:26px;
+    -fx-font-weight:bold;
+    -fx-text-fill:#2E7D32;
+}
+.login-field {
+    -fx-pref-width: 280px;
+    -fx-pref-height: 40px;
+    -fx-max-width: 280px;
+    -fx-background-color: white;
+    -fx-font-size: 14px;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    -fx-border-color: #D0D7CE;
+    -fx-padding: 8px;
+    
+
+}
+.login-button {
+    -fx-background-color: #2E7D32;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-pref-width: 280px;
+    -fx-pref-height: 40px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+.login-button:hover {
+    -fx-background-color: #1B5E20;
+}
+.login-card {
+    -fx-background-color: white;
+    -fx-padding: 30px;
+    -fx-spacing: 15px;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-border-color: #E0E5DC;
+    -fx-max-width: 350px;
+    -fx-min-width: 350px;
+}
+.app-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1B5E20;
+}
+
+.app-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #546E55;
+}
+.app-container {
+    -fx-padding: 40px;
+    -fx-spacing: 15px;
+}
+
+/* MAIN WINDOW BACKGROUND */
+.main-root {
+    -fx-background-color: #E8F0E5;
+}
+
+/* TOP HEADER */
+.top-header {
+    -fx-background-color: white;
+    -fx-padding: 18px 25px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-border-color: transparent transparent #D5E3D2 transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.business-title {
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1B5E20;
+}
+
+.user-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #455A46;
+    -fx-padding: 0 10px 0 0;
+}
+
+/* SIDEBAR */
+.sidebar {
+    -fx-background-color: #1B5E20;
+    -fx-padding: 25px 15px;
+    -fx-pref-width: 200px;
+}
+
+.nav-title {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.nav-button {
+    .sidebar {
+    -fx-background-color: #1B5E20;
+    -fx-padding: 25px 15px;
+    -fx-pref-width: 210px;
+    -fx-spacing: 18px;
+}
+
+.nav-title {
+    -fx-text-fill: #C8E6C9;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 10px 5px;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-pref-width: 180px;
+    -fx-min-height: 42px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10px 15px;
+    -fx-background-radius: 5px;
+}
+}
+
+/* CENTER CONTENT */
+.content-area {
+    -fx-background-color: white;
+    -fx-padding: 25px;
+}
+
+.welcome-label {
+    -fx-font-size: 22px;
+    -fx-text-fill: #1B5E20;
+    -fx-font-weight: bold;
+}
+
+/* STATUS BAR */
+.status-bar {
+    -fx-background-color: #D5E3D2;
+    -fx-padding: 12px 20px;
+}
+
+.status-label {
+    -fx-text-fill: #455A46;
+    -fx-font-size: 12px;
+}
+
+/* LOGOUT BUTTON */
+.logout-button {
+    -fx-background-color: #2E7D32;
+    -fx-text-fill: white;
+    -fx-padding: 8px 18px;
+    -fx-background-radius: 5px;
+}
+.nav-button:hover {
+    -fx-background-color: #2E7D32;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+}
+
+.nav-button:pressed {
+    -fx-background-color: #388E3C;
+}
+
+.content-area {
+    -fx-background-color: #F5F8F4;
+    -fx-padding: 30px;
+}
+
+.page-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1B5E20;
+}
+
+.welcome-label {
+    -fx-font-size: 15px;
+    -fx-text-fill: #546E55;
+}
+.invalid-field {
+    -fx-border-color: red;
+    -fx-border-width: 2px;
+    -fx-border-radius: 4px;
+}

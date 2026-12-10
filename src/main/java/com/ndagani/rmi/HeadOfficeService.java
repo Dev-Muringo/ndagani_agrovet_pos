@@ -1,0 +1,18 @@
+package com.ndagani.rmi;
+
+import java.rmi.Remote;
+import java.rmi.RemoteException;
+import java.time.LocalDate;
+import java.util.List;
+
+public interface HeadOfficeService extends Remote {
+
+    List<PriceUpdate> getPriceUpdates()
+            throws RemoteException;
+
+    void submitDailyTotal(
+            String branchCode,
+            LocalDate date,
+            double total
+    ) throws RemoteException;
+}

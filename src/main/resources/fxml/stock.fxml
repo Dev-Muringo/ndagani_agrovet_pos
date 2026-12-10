@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      stylesheets="@/css/stock.css"
+      fx:controller="com.ndagani.controller.StockController"
+      spacing="15"
+      styleClass="stock-page">
+
+    <Label text="Stock Management" styleClass="stock-title"/>
+
+    <HBox spacing="10">
+        <TextField fx:id="searchField"
+                   promptText="Search products..."
+                   HBox.hgrow="ALWAYS"/>
+
+        <Button text="Search" onAction="#handleSearch"/>
+        <Button text="Refresh" onAction="#handleRefresh"/>
+    </HBox>
+
+    <TableView fx:id="stockTable" VBox.vgrow="ALWAYS">
+
+        <columns>
+            <TableColumn fx:id="nameColumn" text="Product" prefWidth="160"/>
+            <TableColumn fx:id="categoryColumn" text="Category" prefWidth="130"/>
+            <TableColumn fx:id="priceColumn" text="Price (KES)" prefWidth="120"/>
+            <TableColumn fx:id="stockColumn" text="Available Stock" prefWidth="120"/>
+            <TableColumn fx:id="reorderColumn" text="Reorder Level" prefWidth="110"/>
+            <TableColumn fx:id="statusColumn" text="Status" prefWidth="120"/>
+        </columns>
+
+    </TableView>
+
+    <Label fx:id="summaryLabel" text="Products: 0"/>
+</VBox>

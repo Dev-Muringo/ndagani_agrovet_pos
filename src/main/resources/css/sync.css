@@ -1,0 +1,37 @@
+.sync-page {
+    -fx-padding: 25px;
+    -fx-spacing: 20px;
+    -fx-background-color: #f4f6f9;
+}
+
+.sync-title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.sync-card {
+    -fx-background-color: white;
+    -fx-padding: 25px;
+    -fx-spacing: 15px;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-border-color: #e2e8f0;
+}
+
+.sync-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #64748b;
+}
+
+.sync-value {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.sync-success {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #15803d;
+}
